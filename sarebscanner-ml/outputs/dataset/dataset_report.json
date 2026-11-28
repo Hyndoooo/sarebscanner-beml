@@ -1,0 +1,24 @@
+{
+    "total_images": 3970,
+    "invalid_images": 0,
+    "unknown_labels": 0,
+    "class_distribution": {
+        "Bagus": 1387,
+        "Sedang": 1304,
+        "Kurang Baik": 1279
+    },
+    "variety_distribution": {
+        "Tidak Diketahui": 3256,
+        "Umum": 249,
+        "Ciherang IR64": 169,
+        "Inpari": 164,
+        "Ciliwung": 132
+    },
+    "distance_distribution": {
+        "Dekat": 2128,
+        "Jauh": 1128,
+        "Tidak Diketahui": 714
+    },
+    "invalid_image_paths": [],
+    "unknown_label_paths": []
+}

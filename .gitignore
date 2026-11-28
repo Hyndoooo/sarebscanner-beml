@@ -1,3 +1,4 @@
+
 # =================================
 # DATABASE
 # =================================
@@ -7,6 +8,11 @@
 **/*.db
 **/*.sqlite
 **/*.sqlite3
+
+# =================================
+# DATASET GAMBAR ML
+# =================================
+sarebscanner-ml/dataset/raw/
 
 # Database backup
 **/*.sql
@@ -26,3 +32,30 @@
 **/.env
 **/.env.*
 !**/.env.example
+
+# =================================
+# PYTHON CACHE
+# =================================
+**/__pycache__/
+**/*.py[cod]
+
+# =================================
+# SYSTEM / EDITOR
+# =================================
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# =================================
+# LOG FILE
+# =================================
+**/*.log
+
+# =================================
+# KEEP PROJECT FILES
+# =================================
+!sarebscanner-ml/dataset/
+!sarebscanner-ml/outputs/
+!sarebscanner-ml/models/
+!sarebscanner-ml/requirements.txt

@@ -1,0 +1,47 @@
+{
+    "model_name": "KNN-PSO",
+    "class_names": {
+        "0": "Bagus",
+        "1": "Sedang",
+        "2": "Kurang Baik"
+    },
+    "total_features": 51,
+    "selected_feature_count": 27,
+    "selected_features": [
+        "gray_mean",
+        "gray_std",
+        "gray_median",
+        "gray_min",
+        "gray_entropy",
+        "rgb_r_std",
+        "rgb_b_mean",
+        "rgb_b_std",
+        "hsv_h_mean",
+        "hsv_h_std",
+        "hsv_s_mean",
+        "hsv_s_std",
+        "hsv_v_mean",
+        "glcm_contrast_angle_2",
+        "glcm_contrast_angle_3",
+        "glcm_contrast_angle_4",
+        "glcm_contrast_angle_5",
+        "glcm_contrast_angle_6",
+        "glcm_dissimilarity_angle_1",
+        "glcm_dissimilarity_angle_6",
+        "glcm_homogeneity_angle_1",
+        "glcm_homogeneity_angle_2",
+        "glcm_energy_angle_2",
+        "glcm_energy_angle_4",
+        "glcm_energy_angle_6",
+        "geometry_perimeter_mean",
+        "geometry_solidity_mean"
+    ],
+    "knn_parameters": {
+        "n_neighbors": 1,
+        "weights": "distance",
+        "metric": "manhattan"
+    },
+    "pso_best_cv_f1_macro": 0.9716501664610152,
+    "test_size": 0.2,
+    "random_state": 42
+}
