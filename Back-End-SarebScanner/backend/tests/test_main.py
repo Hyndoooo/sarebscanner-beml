@@ -1,3 +1,4 @@
+from pathlib import Path
 from unittest.mock import patch
 
 from fastapi.testclient import TestClient
@@ -103,12 +104,16 @@ def test_cors_preflight_flutter_web_port():
     assert response.headers["access-control-allow-origin"] == "http://localhost:54321"
 
 
-def test_ml_service_supports_on_stage(tmp_path):
-    from PIL import Image
+def test_ml_service_supports_on_stage():
     from app.services.ml_service import predict_rice_image
 
-    img_path = tmp_path / "sample.jpg"
-    Image.new("RGB", (128, 128), color=(220, 220, 210)).save(img_path)
+    img_path = (
+        Path(__file__).resolve().parents[1]
+        / "ml"
+        / "outputs"
+        / "preprocessing"
+        / "Bagus_0.jpg"
+    )
 
     stages: list[tuple[str, int]] = []
     result = predict_rice_image(str(img_path), on_stage=lambda s, p: stages.append((s, p)))

@@ -7,13 +7,13 @@ from pathlib import Path
 
 def get_ml_project_path() -> Path:
     """
-    Menentukan lokasi proyek sarebscanner-ml.
+    Menentukan lokasi proyek ML di dalam folder backend.
 
     Docker:
-        /app/sarebscanner_ml
+        /app/ml
 
     Windows:
-        <folder induk>/sarebscanner-ml
+        Back-End-SarebScanner/backend/ml
     """
 
     configured_path = os.getenv("ML_PROJECT_PATH")
@@ -21,12 +21,7 @@ def get_ml_project_path() -> Path:
     if configured_path:
         project_path = Path(configured_path).resolve()
     else:
-        # backend/app/services/ml_service.py
-        # parents[4] = folder yang berisi Back-End-SarebScanner dan sarebscanner-ml
-        project_path = (
-            Path(__file__).resolve().parents[4]
-            / "sarebscanner-ml"
-        )
+        project_path = Path(__file__).resolve().parents[2] / "ml"
 
     if not project_path.exists():
         raise FileNotFoundError(

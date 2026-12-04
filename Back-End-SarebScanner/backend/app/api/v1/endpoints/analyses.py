@@ -294,7 +294,7 @@ def get_active_model_version(db: Session) -> ModelVersion:
             algorithm=info["algorithm"],
             n_features=info["n_features"],
             accuracy_val=accuracy,
-            is_active=True,
+            is_active=False,
         )
         db.add(model_version)
 
@@ -302,17 +302,20 @@ def get_active_model_version(db: Session) -> ModelVersion:
         model_version.algorithm = info["algorithm"]
         model_version.n_features = info["n_features"]
         model_version.accuracy_val = accuracy
-        model_version.is_active = True
 
     db.flush()
 
     db.query(ModelVersion).filter(
-        ModelVersion.id != model_version.id
+        ModelVersion.id != model_version.id,
+        ModelVersion.is_active.is_(True),
     ).update(
         {"is_active": False},
         synchronize_session=False,
     )
 
+    db.flush()
+
+    model_version.is_active = True
     db.flush()
 
     return model_version

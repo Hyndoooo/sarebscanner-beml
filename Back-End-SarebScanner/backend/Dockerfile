@@ -2,7 +2,7 @@ FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    ML_PROJECT_PATH=/app/sarebscanner_ml \
+    ML_PROJECT_PATH=/app/ml \
     STORAGE_DIR=/app/storage
 
 WORKDIR /app
@@ -15,8 +15,8 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY Back-End-SarebScanner/backend/app ./app
 
 # Kode ML dan model hasil training
-COPY sarebscanner-ml/src ./sarebscanner_ml/src
-COPY sarebscanner-ml/models ./sarebscanner_ml/models
+COPY Back-End-SarebScanner/backend/ml/src ./ml/src
+COPY Back-End-SarebScanner/backend/ml/models ./ml/models
 
 # Folder penyimpanan gambar hasil analisis
 RUN mkdir -p /app/storage

@@ -38,6 +38,7 @@ app = FastAPI(
     title="SarebScanner API",
     description="Backend API untuk klasifikasi mutu beras",
     version="1.0.0",
+    telemetry={"logs": False},
     lifespan=lifespan,
 )
 

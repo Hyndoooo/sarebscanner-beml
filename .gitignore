@@ -12,7 +12,7 @@
 # =================================
 # DATASET GAMBAR ML
 # =================================
-sarebscanner-ml/dataset/raw/
+Back-End-SarebScanner/backend/ml/dataset/raw/
 
 # Database backup
 **/*.sql
@@ -55,9 +55,9 @@ Thumbs.db
 # =================================
 # KEEP PROJECT FILES
 # =================================
-!sarebscanner-ml/dataset/
-!sarebscanner-ml/outputs/
-!sarebscanner-ml/models/
-!sarebscanner-ml/requirements.txt
+!Back-End-SarebScanner/backend/ml/dataset/
+!Back-End-SarebScanner/backend/ml/outputs/
+!Back-End-SarebScanner/backend/ml/models/
+!Back-End-SarebScanner/backend/ml/requirements.txt
 
-backend/storage/
+Back-End-SarebScanner/backend/storage/

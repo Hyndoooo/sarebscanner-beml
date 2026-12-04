@@ -2,7 +2,7 @@
 **/.venv
 **/__pycache__
 **/*.pyc
-sarebscanner-ml/dataset
-sarebscanner-ml/outputs
+Back-End-SarebScanner/backend/ml/dataset
+Back-End-SarebScanner/backend/ml/outputs
 Back-End-SarebScanner/backend/credentials
 Back-End-SarebScanner/backend/storage

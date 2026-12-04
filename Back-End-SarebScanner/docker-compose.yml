@@ -1,46 +1,17 @@
 services:
-  database:
-    image: postgres:16
-    environment:
-      POSTGRES_DB: sarebscanner
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: sarebscanner
-    ports:
-      - "5432:5432"
-    volumes:
-      - sarebscanner-postgres:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d sarebscanner"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-      start_period: 5s
-
   backend:
     build:
       context: ..
       dockerfile: Back-End-SarebScanner/backend/Dockerfile
+    env_file:
+      - ./backend/.env
     environment:
-      DB_HOST: database
-      DB_PORT: "5432"
-      DB_NAME: sarebscanner
-      DB_USER: postgres
-      DB_PASSWORD: sarebscanner
-      FIREBASE_PROJECT_ID: sarebscanner
+      DB_HOST: host.docker.internal
       GOOGLE_APPLICATION_CREDENTIALS: /app/credentials/firebase-service-account.json
       CORS_ORIGINS: "http://localhost:3000,http://localhost:5173"
-      ML_PROJECT_PATH: /app/sarebscanner_ml
-      STORAGE_DIR: /app/storage
     ports:
       - "8000:8000"
     volumes:
       - ./backend/credentials:/app/credentials:ro
       - ./backend/storage:/app/storage
-      - ../sarebscanner-ml/models:/app/sarebscanner_ml/models:ro
-    depends_on:
-      database:
-        condition: service_healthy
-    restart: unless-stopped
-
-volumes:
-  sarebscanner-postgres:
+      - ./backend/ml/models:/app/ml/models:ro
