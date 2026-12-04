@@ -1,0 +1,593 @@
+{
+  "version": "tree-v1",
+  "target_class_name": "Bagus",
+  "tree": {
+    "max_depth": 4,
+    "n_leaves": 13,
+    "accuracy_test": 0.8602015113350125,
+    "fidelity_to_knn": 0.8576826196473551
+  },
+  "rules": [
+    {
+      "id": "R1",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.998434472078598,
+      "support": 693,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_h_mean",
+          "op": "<=",
+          "threshold": 39.01886177062988
+        },
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.74257493019104
+        },
+        {
+          "feature": "edge_density",
+          "op": "<=",
+          "threshold": 0.23323692381381989
+        }
+      ]
+    },
+    {
+      "id": "R2",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.8728181591417646,
+      "support": 67,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_h_mean",
+          "op": "<=",
+          "threshold": 39.01886177062988
+        },
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.74257493019104
+        },
+        {
+          "feature": "edge_density",
+          "op": ">",
+          "threshold": 0.23323692381381989
+        }
+      ]
+    },
+    {
+      "id": "R3",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.3888887907615152,
+      "support": 32,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_h_mean",
+          "op": "<=",
+          "threshold": 39.01886177062988
+        },
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.74257493019104
+        },
+        {
+          "feature": "glcm_homogeneity_angle_6",
+          "op": "<=",
+          "threshold": 0.7783351242542267
+        }
+      ]
+    },
+    {
+      "id": "R4",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.8320587588028169,
+      "support": 69,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_h_mean",
+          "op": "<=",
+          "threshold": 39.01886177062988
+        },
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.74257493019104
+        },
+        {
+          "feature": "glcm_homogeneity_angle_6",
+          "op": ">",
+          "threshold": 0.7783351242542267
+        }
+      ]
+    },
+    {
+      "id": "R5",
+      "class_id": 1,
+      "class_name": "Sedang",
+      "purity": 0.8849958272810532,
+      "support": 50,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": "<=",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_h_mean",
+          "op": ">",
+          "threshold": 39.01886177062988
+        }
+      ]
+    },
+    {
+      "id": "R6",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.4748499918057492,
+      "support": 81,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": "<=",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "rgb_b_std",
+          "op": "<=",
+          "threshold": 37.71018028259277
+        },
+        {
+          "feature": "hsv_h_std",
+          "op": "<=",
+          "threshold": 6.847455978393555
+        }
+      ]
+    },
+    {
+      "id": "R7",
+      "class_id": 1,
+      "class_name": "Sedang",
+      "purity": 0.8454072364202835,
+      "support": 911,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": "<=",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "rgb_b_std",
+          "op": "<=",
+          "threshold": 37.71018028259277
+        },
+        {
+          "feature": "hsv_h_std",
+          "op": ">",
+          "threshold": 6.847455978393555
+        }
+      ]
+    },
+    {
+      "id": "R8",
+      "class_id": 2,
+      "class_name": "Kurang Baik",
+      "purity": 0.7225793552041533,
+      "support": 285,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": "<=",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "rgb_b_std",
+          "op": ">",
+          "threshold": 37.71018028259277
+        },
+        {
+          "feature": "gray_median",
+          "op": "<=",
+          "threshold": 174.5
+        }
+      ]
+    },
+    {
+      "id": "R9",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.5731034122277039,
+      "support": 151,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": "<=",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "rgb_b_std",
+          "op": ">",
+          "threshold": 37.71018028259277
+        },
+        {
+          "feature": "gray_median",
+          "op": ">",
+          "threshold": 174.5
+        }
+      ]
+    },
+    {
+      "id": "R10",
+      "class_id": 2,
+      "class_name": "Kurang Baik",
+      "purity": 0.6118291298585173,
+      "support": 48,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": ">",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "glcm_homogeneity_angle_5",
+          "op": "<=",
+          "threshold": 0.8205761313438416
+        },
+        {
+          "feature": "glcm_dissimilarity_angle_6",
+          "op": "<=",
+          "threshold": 0.5507343411445618
+        }
+      ]
+    },
+    {
+      "id": "R11",
+      "class_id": 2,
+      "class_name": "Kurang Baik",
+      "purity": 0.9494792521068712,
+      "support": 664,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": ">",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "glcm_homogeneity_angle_5",
+          "op": "<=",
+          "threshold": 0.8205761313438416
+        },
+        {
+          "feature": "glcm_dissimilarity_angle_6",
+          "op": ">",
+          "threshold": 0.5507343411445618
+        }
+      ]
+    },
+    {
+      "id": "R12",
+      "class_id": 1,
+      "class_name": "Sedang",
+      "purity": 0.648586589663729,
+      "support": 92,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": ">",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "glcm_homogeneity_angle_5",
+          "op": ">",
+          "threshold": 0.8205761313438416
+        },
+        {
+          "feature": "rgb_g_mean",
+          "op": "<=",
+          "threshold": 129.43203735351562
+        }
+      ]
+    },
+    {
+      "id": "R13",
+      "class_id": 0,
+      "class_name": "Bagus",
+      "purity": 0.777287319422151,
+      "support": 33,
+      "conditions": [
+        {
+          "feature": "gray_entropy",
+          "op": ">",
+          "threshold": 6.783734321594238
+        },
+        {
+          "feature": "hsv_s_mean",
+          "op": ">",
+          "threshold": 36.19568061828613
+        },
+        {
+          "feature": "glcm_homogeneity_angle_5",
+          "op": ">",
+          "threshold": 0.8205761313438416
+        },
+        {
+          "feature": "rgb_g_mean",
+          "op": ">",
+          "threshold": 129.43203735351562
+        }
+      ]
+    }
+  ],
+  "feature_std": {
+    "gray_mean": 19.32259063740197,
+    "gray_std": 3.9456871534945046,
+    "gray_median": 20.28104202338418,
+    "gray_min": 9.754659682128953,
+    "gray_max": 8.32666315055007,
+    "gray_entropy": 0.20971267767801843,
+    "rgb_r_mean": 18.582030306735465,
+    "rgb_r_std": 3.6383652684612575,
+    "rgb_g_mean": 19.316215593302097,
+    "rgb_g_std": 4.062518091948108,
+    "rgb_b_mean": 21.84979085573422,
+    "rgb_b_std": 4.6445057859472065,
+    "hsv_h_mean": 6.764618187626187,
+    "hsv_h_std": 9.789078658857733,
+    "hsv_s_mean": 11.213986955715567,
+    "hsv_s_std": 5.925965510095792,
+    "hsv_v_mean": 18.767716256729827,
+    "hsv_v_std": 3.7200159906869446,
+    "glcm_contrast_angle_1": 0.5955817212886166,
+    "glcm_contrast_angle_2": 0.8557490878214218,
+    "glcm_contrast_angle_3": 0.8557490878214218,
+    "glcm_contrast_angle_4": 0.5432585032280377,
+    "glcm_contrast_angle_5": 0.5432585032280377,
+    "glcm_contrast_angle_6": 0.8053215543087958,
+    "glcm_dissimilarity_angle_1": 0.1944538876381247,
+    "glcm_dissimilarity_angle_2": 0.24091641171156264,
+    "glcm_dissimilarity_angle_3": 0.24091641171156264,
+    "glcm_dissimilarity_angle_4": 0.17928048670238414,
+    "glcm_dissimilarity_angle_5": 0.17928048670238414,
+    "glcm_dissimilarity_angle_6": 0.23125432536241392,
+    "glcm_homogeneity_angle_1": 0.06558342660515562,
+    "glcm_homogeneity_angle_2": 0.07436305622862087,
+    "glcm_homogeneity_angle_3": 0.07436305622862087,
+    "glcm_homogeneity_angle_4": 0.06126071001858936,
+    "glcm_homogeneity_angle_5": 0.06126071001858936,
+    "glcm_homogeneity_angle_6": 0.07246791689186953,
+    "glcm_energy_angle_1": 0.1353536080748718,
+    "glcm_energy_angle_2": 0.1398077356837645,
+    "glcm_energy_angle_3": 0.1398077356837645,
+    "glcm_energy_angle_4": 0.13527140536576218,
+    "glcm_energy_angle_5": 0.13527140536576218,
+    "glcm_energy_angle_6": 0.1388982570236347,
+    "geometry_area_mean": 4808.69839436006,
+    "geometry_area_std": 7322.808770580236,
+    "geometry_perimeter_mean": 188.0027105568111,
+    "geometry_perimeter_std": 282.04070168629823,
+    "geometry_aspect_ratio_mean": 0.1835704462257128,
+    "geometry_eccentricity_mean": 0.05861004979341994,
+    "geometry_solidity_mean": 0.04756917208004927,
+    "geometry_extent_mean": 0.06083557521559611,
+    "edge_density": 0.04536079345876595
+  },
+  "class_stats": {
+    "Bagus": {
+      "gray_mean": 156.85248310713138,
+      "gray_std": 27.896687880956964,
+      "gray_median": 161.42117117117118,
+      "gray_min": 49.53243243243243,
+      "gray_max": 233.41711711711713,
+      "gray_entropy": 6.708524707068903,
+      "rgb_r_mean": 160.53797496761288,
+      "rgb_r_std": 26.008868090311687,
+      "rgb_g_mean": 157.1378462782851,
+      "rgb_g_std": 28.21735904453037,
+      "rgb_b_mean": 145.88624072375598,
+      "rgb_b_std": 31.44067934740771,
+      "hsv_h_mean": 26.182001443811366,
+      "hsv_h_std": 10.123888791359223,
+      "hsv_s_mean": 27.164776467847396,
+      "hsv_s_std": 17.108282359870703,
+      "hsv_v_mean": 160.83734941912127,
+      "hsv_v_std": 26.278234514459832,
+      "glcm_contrast_angle_1": 0.8994567359505393,
+      "glcm_contrast_angle_2": 1.4973769391915666,
+      "glcm_contrast_angle_3": 1.4973769391915666,
+      "glcm_contrast_angle_4": 1.0738302708222556,
+      "glcm_contrast_angle_5": 1.0738302708222556,
+      "glcm_contrast_angle_6": 1.3928416906714103,
+      "glcm_dissimilarity_angle_1": 0.42405163713893046,
+      "glcm_dissimilarity_angle_2": 0.6035144033295435,
+      "glcm_dissimilarity_angle_3": 0.6035144033295435,
+      "glcm_dissimilarity_angle_4": 0.48831267210031054,
+      "glcm_dissimilarity_angle_5": 0.48831267210031054,
+      "glcm_dissimilarity_angle_6": 0.5750859115135243,
+      "glcm_homogeneity_angle_1": 0.8299141617738327,
+      "glcm_homogeneity_angle_2": 0.774508737254963,
+      "glcm_homogeneity_angle_3": 0.774508737254963,
+      "glcm_homogeneity_angle_4": 0.8075725742549175,
+      "glcm_homogeneity_angle_5": 0.8075725742549175,
+      "glcm_homogeneity_angle_6": 0.7825576122256193,
+      "glcm_energy_angle_1": 0.48171767523525455,
+      "glcm_energy_angle_2": 0.4575410300211736,
+      "glcm_energy_angle_3": 0.4575410300211736,
+      "glcm_energy_angle_4": 0.47150943015240926,
+      "glcm_energy_angle_5": 0.47150943015240926,
+      "glcm_energy_angle_6": 0.46080872037322246,
+      "geometry_area_mean": 5021.41588262352,
+      "geometry_area_std": 10874.712905907249,
+      "geometry_perimeter_mean": 283.55399183504,
+      "geometry_perimeter_std": 584.4732137271518,
+      "geometry_aspect_ratio_mean": 1.5336781134507576,
+      "geometry_eccentricity_mean": 0.7831955101566972,
+      "geometry_solidity_mean": 0.8219893310006591,
+      "geometry_extent_mean": 0.4535378814922692,
+      "edge_density": 0.20077817123266986
+    },
+    "Sedang": {
+      "gray_mean": 148.19267657039595,
+      "gray_std": 31.684752429739774,
+      "gray_median": 151.8724832214765,
+      "gray_min": 43.006711409395976,
+      "gray_max": 239.1725790987536,
+      "gray_entropy": 6.944439179601435,
+      "rgb_r_mean": 150.85268510359475,
+      "rgb_r_std": 29.86659298692888,
+      "rgb_g_mean": 148.45451258424373,
+      "rgb_g_std": 31.981898109384833,
+      "rgb_b_mean": 140.17015570167842,
+      "rgb_b_std": 35.1756408980343,
+      "hsv_h_mean": 30.129685108407916,
+      "hsv_h_std": 16.985785372305237,
+      "hsv_s_mean": 23.427978293436258,
+      "hsv_s_std": 17.37480593962043,
+      "hsv_v_mean": 151.50486090450707,
+      "hsv_v_std": 30.43986279898156,
+      "glcm_contrast_angle_1": 1.2338611416335474,
+      "glcm_contrast_angle_2": 2.020261786534011,
+      "glcm_contrast_angle_3": 2.020261786534011,
+      "glcm_contrast_angle_4": 1.4258626450459326,
+      "glcm_contrast_angle_5": 1.4258626450459326,
+      "glcm_contrast_angle_6": 1.8679019880971839,
+      "glcm_dissimilarity_angle_1": 0.5458978348872028,
+      "glcm_dissimilarity_angle_2": 0.756901966638076,
+      "glcm_dissimilarity_angle_3": 0.756901966638076,
+      "glcm_dissimilarity_angle_4": 0.6122248324346132,
+      "glcm_dissimilarity_angle_5": 0.6122248324346132,
+      "glcm_dissimilarity_angle_6": 0.7193194748940229,
+      "glcm_homogeneity_angle_1": 0.7866082042989511,
+      "glcm_homogeneity_angle_2": 0.7268943420920096,
+      "glcm_homogeneity_angle_3": 0.7268943420920096,
+      "glcm_homogeneity_angle_4": 0.7644606292005385,
+      "glcm_homogeneity_angle_5": 0.7644606292005385,
+      "glcm_homogeneity_angle_6": 0.7367716567260888,
+      "glcm_energy_angle_1": 0.4493814609992952,
+      "glcm_energy_angle_2": 0.4283686676502721,
+      "glcm_energy_angle_3": 0.4283686676502721,
+      "glcm_energy_angle_4": 0.44150727985623534,
+      "glcm_energy_angle_5": 0.44150727985623534,
+      "glcm_energy_angle_6": 0.43164811980756085,
+      "geometry_area_mean": 3189.413469641735,
+      "geometry_area_std": 8876.666386038925,
+      "geometry_perimeter_mean": 235.77288721308474,
+      "geometry_perimeter_std": 599.3964003792244,
+      "geometry_aspect_ratio_mean": 1.5254878462036165,
+      "geometry_eccentricity_mean": 0.797023630766329,
+      "geometry_solidity_mean": 0.8110941711914488,
+      "geometry_extent_mean": 0.4307416858055261,
+      "edge_density": 0.23025714138774975
+    },
+    "Kurang Baik": {
+      "gray_mean": 143.88840773045627,
+      "gray_std": 33.922044594522546,
+      "gray_median": 147.32649071358748,
+      "gray_min": 35.70772238514174,
+      "gray_max": 240.78494623655914,
+      "gray_entropy": 7.053244839396161,
+      "rgb_r_mean": 148.32274431916625,
+      "rgb_r_std": 32.11644458863975,
+      "rgb_g_mean": 144.5179308073728,
+      "rgb_g_std": 34.17008497661393,
+      "rgb_b_mean": 129.1670160004587,
+      "rgb_b_std": 37.742670318364866,
+      "hsv_h_mean": 26.24765932431785,
+      "hsv_h_std": 9.819364044090637,
+      "hsv_s_mean": 38.86732237546442,
+      "hsv_s_std": 22.82584185521041,
+      "hsv_v_mean": 148.60840019009797,
+      "hsv_v_std": 32.405274265322866,
+      "glcm_contrast_angle_1": 1.339911736818138,
+      "glcm_contrast_angle_2": 2.1859414100473193,
+      "glcm_contrast_angle_3": 2.1859414100473193,
+      "glcm_contrast_angle_4": 1.6344918005294369,
+      "glcm_contrast_angle_5": 1.6344918005294369,
+      "glcm_contrast_angle_6": 2.22598340886208,
+      "glcm_dissimilarity_angle_1": 0.5709457930113678,
+      "glcm_dissimilarity_angle_2": 0.7892888290496712,
+      "glcm_dissimilarity_angle_3": 0.7892888290496712,
+      "glcm_dissimilarity_angle_4": 0.6605676905947251,
+      "glcm_dissimilarity_angle_5": 0.6605676905947251,
+      "glcm_dissimilarity_angle_6": 0.7971874110838822,
+      "glcm_homogeneity_angle_1": 0.7803630967725982,
+      "glcm_homogeneity_angle_2": 0.7201790575773339,
+      "glcm_homogeneity_angle_3": 0.7201790575773339,
+      "glcm_homogeneity_angle_4": 0.752673841438401,
+      "glcm_homogeneity_angle_5": 0.752673841438401,
+      "glcm_homogeneity_angle_6": 0.7185879485653563,
+      "glcm_energy_angle_1": 0.4324415085075272,
+      "glcm_energy_angle_2": 0.41229476045498104,
+      "glcm_energy_angle_3": 0.41229476045498104,
+      "glcm_energy_angle_4": 0.42312868832282174,
+      "glcm_energy_angle_5": 0.42312868832282174,
+      "glcm_energy_angle_6": 0.41182398695005634,
+      "geometry_area_mean": 2265.1838727535182,
+      "geometry_area_std": 7771.267211268108,
+      "geometry_perimeter_mean": 208.0332720901101,
+      "geometry_perimeter_std": 612.4916658433575,
+      "geometry_aspect_ratio_mean": 1.5076950793297128,
+      "geometry_eccentricity_mean": 0.7961576675658795,
+      "geometry_solidity_mean": 0.8110369351829798,
+      "geometry_extent_mean": 0.4234928628086336,
+      "edge_density": 0.24085071466895122
+    }
+  }
+}

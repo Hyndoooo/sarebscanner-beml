@@ -1,0 +1,6 @@
+{
+  "max_depth": 4,
+  "n_leaves": 13,
+  "accuracy_test": 0.8602015113350125,
+  "fidelity_to_knn": 0.8576826196473551
+}

@@ -1,278 +1,217 @@
+"""
+Inferensi SarebScanner (menggantikan src/predict.py lama).
 
+Alur:
+  citra -> normalisasi -> segmentasi -> 51 fitur           (Visi Komputer)
+  fitur numerik -> cek "bukan beras" -> KNN-PSO v2          (AI)
+  fitur numerik + kelas -> pohon aturan + CF -> rekomendasi (AI)
+
+predict_image(...) tetap bisa dipanggil dengan (image_path, on_stage=None),
+dan menambah argumen output_dir untuk menyimpan gambar hasil pengolahan.
+"""
 import json
-from pathlib import Path
 from functools import lru_cache
+from pathlib import Path
 
+import cv2
 import joblib
 import numpy as np
 import pandas as pd
 
-from src.preprocessing import preprocess_image
-from src.segmentation import segment_image
 from src.feature_extraction import extract_features
-
-
-# ============================================================
-# KONFIGURASI PATH
-# ============================================================
+from src.preprocessing import preprocess_image
+from src.recommender import Recommender
+from src.segmentation import segment_image
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
+MODELS_DIR = PROJECT_ROOT / "models"
 
-MODEL_PATH = PROJECT_ROOT / "models" / "knn_pso.joblib"
-CONFIG_PATH = PROJECT_ROOT / "models" / "feature_config.json"
+MODEL_PATH = MODELS_DIR / "knn_pso_v2.joblib"
+META_PATH = MODELS_DIR / "model_meta_v2.json"
+RULES_PATH = MODELS_DIR / "recommendation_rules.json"
 
-CLASS_NAMES = {
-    0: "Bagus",
-    1: "Sedang",
-    2: "Kurang Baik",
-}
+MIN_FOREGROUND_RATIO = 0.02   # objek terlalu sedikit -> bukan sampel beras
+OUTPUT_SCALE = 2              # gambar hasil disimpan 2x (256 -> 512 px)
 
 
-# ============================================================
-# LOAD MODEL DAN KONFIGURASI
-# ============================================================
+# ----------------------------------------------------------------------
+# Muat model
+# ----------------------------------------------------------------------
 
 @lru_cache(maxsize=1)
 def load_model():
-    """
-    Memuat model KNN-PSO yang sudah dilatih.
-    Model berupa Pipeline:
-    Imputer -> StandardScaler -> KNN.
-    """
-
     if not MODEL_PATH.exists():
         raise FileNotFoundError(
-            f"Model tidak ditemukan: {MODEL_PATH}"
+            f"Model tidak ditemukan: {MODEL_PATH}. Jalankan train_v2.py terlebih dahulu."
         )
-
-    model = joblib.load(MODEL_PATH)
-
-    return model
+    return joblib.load(MODEL_PATH)
 
 
 @lru_cache(maxsize=1)
-def load_feature_config():
-    """
-    Membaca konfigurasi fitur hasil optimasi PSO.
-    """
+def load_meta() -> dict:
+    if not META_PATH.exists():
+        raise FileNotFoundError(f"Metadata model tidak ditemukan: {META_PATH}")
+    with open(META_PATH, "r", encoding="utf-8") as f:
+        return json.load(f)
 
-    if not CONFIG_PATH.exists():
+
+@lru_cache(maxsize=1)
+def load_recommender() -> Recommender:
+    if not RULES_PATH.exists():
         raise FileNotFoundError(
-            f"Konfigurasi fitur tidak ditemukan: {CONFIG_PATH}"
+            f"Aturan rekomendasi tidak ditemukan: {RULES_PATH}. "
+            "Jalankan train_recommender.py terlebih dahulu."
         )
-
-    with open(CONFIG_PATH, "r", encoding="utf-8") as file:
-        config = json.load(file)
-
-    # Mendukung beberapa kemungkinan nama key.
-    selected_features = (
-        config.get("selected_features")
-        or config.get("selected_feature_names")
-    )
-
-    if not selected_features:
-        raise ValueError(
-            "Daftar fitur terpilih tidak ditemukan "
-            "di feature_config.json."
-        )
-
-    if not isinstance(selected_features, list):
-        raise ValueError(
-            "selected_features harus berupa list."
-        )
-
-    return selected_features
+    return Recommender(RULES_PATH)
 
 
-# ============================================================
-# EKSTRAKSI FITUR GAMBAR
-# ============================================================
+def get_model_info() -> dict:
+    """Informasi model untuk disimpan di tabel model_versions."""
+    meta = load_meta()
+    params = meta["knn_parameters"]
+    return {
+        "name": meta["model_name"],
+        "algorithm": meta.get("algorithm", "KNN-PSO"),
+        "n_features": meta["selected_feature_count"],
+        "accuracy": meta["metrics_test"]["accuracy"],
+        "f1_macro": meta["metrics_test"]["f1_macro"],
+        "k": params["n_neighbors"],
+        "weights": params["weights"],
+        "metric": params["metric"],
+    }
 
-def extract_image_features(image_path):
-    """
-    Menjalankan preprocessing, segmentasi,
-    dan ekstraksi 51 fitur pada satu gambar.
-    """
 
+# ----------------------------------------------------------------------
+# Gambar hasil pengolahan
+# ----------------------------------------------------------------------
+
+def save_processed_images(output_dir, enhanced_rgb, mask) -> dict:
+    out = Path(output_dir)
+    out.mkdir(parents=True, exist_ok=True)
+
+    size = (enhanced_rgb.shape[1] * OUTPUT_SCALE, enhanced_rgb.shape[0] * OUTPUT_SCALE)
+
+    big = cv2.resize(enhanced_rgb, size, interpolation=cv2.INTER_CUBIC)
+    cv2.imwrite(str(out / "enhanced.jpg"), cv2.cvtColor(big, cv2.COLOR_RGB2BGR),
+                [cv2.IMWRITE_JPEG_QUALITY, 90])
+
+    contours, _ = cv2.findContours(mask.astype(np.uint8), cv2.RETR_EXTERNAL,
+                                   cv2.CHAIN_APPROX_SIMPLE)
+    overlay = big.copy()
+    scaled = [(c * OUTPUT_SCALE).astype(np.int32) for c in contours]
+    cv2.drawContours(overlay, scaled, -1, (0, 255, 0), 2, lineType=cv2.LINE_AA)
+    cv2.imwrite(str(out / "segmentation.jpg"), cv2.cvtColor(overlay, cv2.COLOR_RGB2BGR),
+                [cv2.IMWRITE_JPEG_QUALITY, 90])
+
+    big_mask = cv2.resize(mask, size, interpolation=cv2.INTER_NEAREST)
+    cv2.imwrite(str(out / "mask.png"), big_mask)
+
+    return {"enhanced": "enhanced.jpg", "segmentation": "segmentation.jpg", "mask": "mask.png"}
+
+
+# ----------------------------------------------------------------------
+# Prediksi
+# ----------------------------------------------------------------------
+
+def predict_image(image_path, on_stage=None, output_dir=None) -> dict:
     image_path = Path(image_path)
-
     if not image_path.exists():
-        raise FileNotFoundError(
-            f"Gambar tidak ditemukan: {image_path}"
-        )
+        raise FileNotFoundError(f"Gambar tidak ditemukan: {image_path}")
 
-    # 1. Preprocessing
-    original_rgb, enhanced_rgb = preprocess_image(
-        str(image_path)
-    )
-
-    # 2. Segmentasi
-    mask, segmented_rgb, edges = segment_image(
-        enhanced_rgb
-    )
-
-    # 3. Ekstraksi fitur
-    features = extract_features(
-        segmented_rgb,
-        mask,
-        edges
-    )
-
-    if not isinstance(features, dict):
-        raise TypeError(
-            "extract_features() harus menghasilkan dictionary."
-        )
-
-    return features
-
-
-# ============================================================
-# PREDIKSI KUALITAS BERAS
-# ============================================================
-
-def predict_image(image_path):
-    """
-    Prediksi kualitas beras menggunakan model KNN-PSO.
-
-    Returns:
-        Dictionary berisi:
-        - image_path
-        - label_id
-        - quality
-        - confidence
-        - probabilities
-        - selected_feature_count
-    """
-
-    # 1. Memuat model
     model = load_model()
+    meta = load_meta()
+    selected = meta["selected_features"]
+    class_names = {int(k): v for k, v in meta["class_names"].items()}
 
-    # 2. Memuat daftar 27 fitur terpilih
-    selected_features = load_feature_config()
+    def stage(name, progress):
+        if on_stage is not None:
+            on_stage(name, progress)
 
-    # 3. Ekstraksi seluruh fitur gambar
-    all_features = extract_image_features(image_path)
+    # ---- Visi komputer ----
+    stage("normalisasi", 15)
+    _, enhanced_rgb = preprocess_image(str(image_path))
 
-    # 4. Memastikan semua fitur terpilih tersedia
-    missing_features = [
-        feature
-        for feature in selected_features
-        if feature not in all_features
-    ]
+    stage("segmentasi", 45)
+    mask, segmented_rgb, edges = segment_image(enhanced_rgb)
 
-    if missing_features:
-        raise ValueError(
-            "Fitur berikut tidak ditemukan: "
-            + ", ".join(missing_features)
-        )
+    stage("ekstraksi_fitur", 75)
+    features = extract_features(segmented_rgb, mask, edges)
+    features = {k: float(v) for k, v in features.items()}
 
-    # 5. Mengambil fitur sesuai urutan saat training
-    selected_values = [
-        all_features[feature]
-        for feature in selected_features
-    ]
+    processed = {}
+    if output_dir is not None:
+        processed = save_processed_images(output_dir, enhanced_rgb, mask)
 
-    # 6. Membentuk DataFrame dengan urutan kolom yang tepat
-    X = pd.DataFrame(
-        [selected_values],
-        columns=selected_features
-    )
+    missing = [f for f in selected if f not in features]
+    if missing:
+        raise ValueError("Fitur berikut tidak ditemukan: " + ", ".join(missing))
 
-    # Mengganti nilai tidak valid dengan NaN.
+    X = pd.DataFrame([[features[f] for f in selected]], columns=selected)
     X = X.replace([np.inf, -np.inf], np.nan)
 
-    # 7. Prediksi kelas
-    prediction = int(model.predict(X)[0])
+    # ---- Cek apakah citra beras ----
+    foreground_ratio = float((mask > 0).mean())
+    z = model[:-1].transform(X)
+    distance = float(model.named_steps["knn"].kneighbors(z, n_neighbors=1)[0][0][0])
+    ood = meta["ood"]
+    threshold = float(ood["reference_distance"]) * float(ood["margin"])
 
-    if prediction not in CLASS_NAMES:
-        raise ValueError(
-            f"Label prediksi tidak dikenal: {prediction}"
-        )
+    reject_reason = None
+    if foreground_ratio < MIN_FOREGROUND_RATIO:
+        reject_reason = "Objek tidak terdeteksi pada citra."
+    elif distance > threshold:
+        reject_reason = ("Citra tidak menyerupai sampel beras pada data pelatihan. "
+                         "Pastikan foto hanya berisi butir beras dengan latar polos.")
 
-    quality = CLASS_NAMES[prediction]
+    base = {
+        "image_path": str(image_path.resolve()),
+        "is_rice": reject_reason is None,
+        "reject_reason": reject_reason,
+        "nearest_distance": round(distance, 4),
+        "distance_threshold": round(threshold, 4),
+        "foreground_ratio": round(foreground_ratio, 4),
+        "selected_feature_count": len(selected),
+        "features": features,
+        "processed_images": processed,
+        "model_info": get_model_info(),
+    }
 
-    # 8. Mengambil probabilitas prediksi jika tersedia
-    probabilities = {}
+    if reject_reason is not None:
+        base.update({"label_id": None, "quality": None, "confidence": None,
+                     "probabilities": {}, "explanation": None})
+        return base
 
-    if hasattr(model, "predict_proba"):
-        probability_values = model.predict_proba(X)[0]
+    # ---- Klasifikasi ----
+    stage("klasifikasi", 90)
+    proba = model.predict_proba(X)[0]
+    classes = [int(c) for c in model.classes_]
+    probabilities = {class_names[c]: round(float(p) * 100, 2)
+                     for c, p in zip(classes, proba)}
 
-        model_classes = model.classes_
+    label_id = classes[int(np.argmax(proba))]
+    quality = class_names[label_id]
+    confidence = probabilities[quality]
 
-        for class_id, probability in zip(
-            model_classes,
-            probability_values
-        ):
-            class_id = int(class_id)
+    # ---- Rekomendasi (fitur numerik -> aturan + CF) ----
+    explanation = load_recommender().explain(features, quality)
 
-            probabilities[CLASS_NAMES[class_id]] = round(
-                float(probability) * 100,
-                2
-            )
-
-        confidence = probabilities[quality]
-
-    else:
-        confidence = None
-
-    # 9. Hasil akhir
-    result = {
-        "image_path": str(Path(image_path).resolve()),
-        "label_id": prediction,
+    base.update({
+        "label_id": label_id,
         "quality": quality,
         "confidence": confidence,
         "probabilities": probabilities,
-        "selected_feature_count": len(selected_features),
-    }
+        "explanation": explanation,
+    })
+    return base
 
-    return result
-
-
-# ============================================================
-# PENGUJIAN LANGSUNG
-# ============================================================
 
 if __name__ == "__main__":
+    import sys
+    from pprint import pprint
 
-    test_image = (
-        PROJECT_ROOT
-        / "dataset"
-        / "raw"
-        / "umum"
-        / "bagus"
-    )
-
-    # Mengambil satu gambar pertama dari folder pengujian.
-    image_extensions = [
-        "*.jpg",
-        "*.jpeg",
-        "*.png",
-        "*.bmp",
-    ]
-
-    image_files = []
-
-    for extension in image_extensions:
-        image_files.extend(test_image.glob(extension))
-
-    if not image_files:
-        print("Tidak ada gambar untuk pengujian.")
-    else:
-        image_path = image_files[0]
-
-        print("=" * 50)
-        print("PENGUJIAN PREDIKSI SAREBSCANNER")
-        print("=" * 50)
-
-        result = predict_image(image_path)
-
-        print(f"Gambar       : {result['image_path']}")
-        print(f"Kualitas     : {result['quality']}")
-        print(f"Label ID     : {result['label_id']}")
-        print(f"Confidence   : {result['confidence']}%")
-        print(f"Jumlah fitur : {result['selected_feature_count']}")
-
-        print("\nProbabilitas setiap kelas:")
-
-        for label, probability in result["probabilities"].items():
-            print(f"{label}: {probability}%")
+    if len(sys.argv) < 2:
+        print("Pemakaian: python -m src.predict <path-gambar>")
+        raise SystemExit(1)
+    res = predict_image(sys.argv[1])
+    res.pop("features", None)
+    pprint(res, sort_dicts=False)

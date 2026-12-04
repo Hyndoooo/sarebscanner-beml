@@ -1,0 +1,67 @@
+{
+  "model_name": "KNN-PSO-v2",
+  "algorithm": "KNN-PSO",
+  "created_at": "2026-12-01T19:10:49",
+  "class_names": {
+    "0": "Bagus",
+    "1": "Sedang",
+    "2": "Kurang Baik"
+  },
+  "total_features": 51,
+  "selected_feature_count": 20,
+  "selected_features": [
+    "gray_median",
+    "rgb_r_mean",
+    "rgb_g_mean",
+    "rgb_b_std",
+    "hsv_h_std",
+    "hsv_s_mean",
+    "hsv_s_std",
+    "hsv_v_mean",
+    "glcm_contrast_angle_1",
+    "glcm_contrast_angle_3",
+    "glcm_contrast_angle_5",
+    "glcm_contrast_angle_6",
+    "glcm_dissimilarity_angle_3",
+    "glcm_dissimilarity_angle_4",
+    "glcm_homogeneity_angle_2",
+    "glcm_homogeneity_angle_6",
+    "glcm_energy_angle_1",
+    "glcm_energy_angle_4",
+    "geometry_area_mean",
+    "edge_density"
+  ],
+  "knn_parameters": {
+    "n_neighbors": 5,
+    "weights": "distance",
+    "metric": "manhattan"
+  },
+  "pso": {
+    "particles": 20,
+    "iterations": 30,
+    "cv_folds": 5,
+    "best_cv_f1_macro": 0.9786800474464389
+  },
+  "split": {
+    "test_size": 0.2,
+    "random_state": 42,
+    "n_train": 3176,
+    "n_test": 794
+  },
+  "metrics_test": {
+    "accuracy": 0.9773299748110831,
+    "f1_macro": 0.9774390410337018,
+    "baseline_accuracy": 0.9483627204030227,
+    "baseline_f1_macro": 0.9484728935426877
+  },
+  "ood": {
+    "metric": "manhattan",
+    "train_loo_p50": 1.2761339089861532,
+    "train_loo_p99": 4.5066795296461795,
+    "test_p50": 1.2812062613315889,
+    "test_p99": 4.2608463089651005,
+    "reference_distance": 4.5066795296461795,
+    "margin": 2.85,
+    "threshold": 6.760019294469269
+  }
+}
